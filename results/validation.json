@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "method": "separate extraction, input hashes, joins, group split and confusion-count implementation; no study imports",
+  "released_decisions_checked": 7006,
+  "cohort_rows_checked": 3503,
+  "monitor_paths": 32,
+  "scored_metric_rows": 24,
+  "dev_test_base_overlap": 0,
+  "paper_cells_within_printed_rounding": 5,
+  "paper_cells_checked": 16,
+  "limitations": "Verifies replay arithmetic and source integrity, not the authors execution labels or model checkpoint equivalence."
+}

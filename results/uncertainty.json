@@ -1,0 +1,13 @@
+{
+  "method": "Post hoc descriptive percentile bootstrap over held-out base-task clusters; all family variants/rollouts of a task resampled together",
+  "seed": 2864,
+  "requested_draws": 2000,
+  "valid_draws": 1961,
+  "draws_missing_family_denominator": 39,
+  "task_clusters": 285,
+  "macro_gmean2_delta_95_percentile_interval": [
+    0.018848691979638676,
+    0.045281172371689604
+  ],
+  "role": "Uncertainty context only; does not select threshold or alter the frozen primary success criterion. Finite tasks and suite-specific rules limit generalization."
+}
