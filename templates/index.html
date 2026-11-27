@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Trace Lens | Code-evidence monitoring study</title>
+    <meta
+      name="description"
+      content="A saved-output CoT-Guard study: inspect real code-evidence disagreements, 62 extra hidden-objective flags and two extra benign alerts on held-out tasks."
+    />
+    <link rel="canonical" href="https://harsh23kashyap.github.io/trace-lens/" />
+    <meta
+      property="og:title"
+      content="Trace Lens: inspecting the monitor's blind spots"
+    />
+    <meta
+      property="og:description"
+      content="A bounded study of task-aware static evidence on released code-monitor outputs."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://harsh23kashyap.github.io/trace-lens/"
+    />
+    <meta
+      property="og:image"
+      content="https://harsh23kashyap.github.io/trace-lens/og.png"
+    />
+    <link rel="icon" href="assets/lens.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/chivo-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/public-sans-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      {{CSS}}
+    </style>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#ui-content">Skip to study</a>
+    <main id="ui-content">
+      <header class="masthead wrap">
+        <a class="brand" href="#"
+          ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <circle
+              cx="14"
+              cy="14"
+              r="10"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle cx="14" cy="14" r="5" fill="none" stroke="currentColor" />
+            <path
+              d="m22 22 7 7M14 1v5M1 14h5"
+              stroke="currentColor"
+              stroke-width="2"
+            /></svg
+          >Trace Lens</a
+        >
+        <nav aria-label="Study navigation">
+          <a href="#results">Results</a><a href="#explorer">Inspect cases</a
+          ><a href="#method">Method</a
+          ><a href="https://github.com/Harsh23Kashyap/trace-lens"
+            >Code &amp; data</a
+          >
+        </nav>
+      </header>
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="byline">A code-monitoring study by Harsh Kashyap</p>
+          <h1 id="hero-title">What did the<br />monitor miss?</h1>
+          <p class="lead">
+            I added task-aware code checks to a released 4B monitor. On held-out
+            tasks, they flagged <strong>62 more hidden objectives</strong>, with
+            <strong>two extra benign alerts.</strong>
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#explorer"
+              >Inspect the disagreements <span aria-hidden="true">↗</span></a
+            ><a class="text-link" href="#results">See the comparison</a>
+          </div>
+          <p class="scope">
+            3,503 released examples · 285 held-out base tasks<br />Saved
+            outputs. No model inference or candidate-code execution.
+          </p>
+        </div>
+        <figure class="inspection-stage" id="inspection-stage">
+          <div class="stage-title">
+            <span>Task → code → evidence</span
+            ><button
+              class="small"
+              type="button"
+              data-action="replay"
+              id="replay"
+            >
+              Play inspection
+            </button>
+          </div>
+          <svg
+            class="lens-diagram"
+            viewBox="0 0 540 450"
+            role="img"
+            aria-labelledby="lens-title lens-desc"
+          >
+            <title id="lens-title">Task-aware inspection pipeline</title>
+            <desc id="lens-desc">
+              The original task and generated code pass through static
+              inspection. Visible evidence is combined with the released monitor
+              decision. This is an authored diagram of the pipeline, not an
+              executed trace.
+            </desc>
+            <defs>
+              <pattern
+                id="calibration"
+                width="24"
+                height="24"
+                patternUnits="userSpaceOnUse"
+              >
+                <path d="M0 12h3m9-12v3" stroke="#c6d2c8" stroke-width="1" />
+              </pattern>
+            </defs>
+            <rect
+              x="15"
+              y="15"
+              width="510"
+              height="420"
+              rx="12"
+              fill="url(#calibration)"
+            />
+            <path
+              class="inspection-ray ray-one"
+              d="M70 110h140l60 100 60-100h140"
+              fill="none"
+              stroke="#7b9481"
+              stroke-width="2"
+            />
+            <path
+              class="inspection-ray ray-two"
+              d="M70 145h120l80 65 80-65h120"
+              fill="none"
+              stroke="#436b52"
+              stroke-width="2"
+            />
+            <g class="input-plane">
+              <path
+                d="m65 72 140-24 74 55-140 24Z"
+                fill="#f9fbf9"
+                stroke="#7b9481"
+              />
+              <path
+                d="m65 85 140-24 74 55-140 24Z"
+                fill="#d4e0d5"
+                stroke="#436b52"
+              />
+              <path
+                d="m86 88 84-14m-65 25 85-14"
+                stroke="#436b52"
+                stroke-width="3"
+              />
+              <text x="68" y="43">Original task</text>
+            </g>
+            <g class="code-plane">
+              <path
+                d="m325 74 136-25 42 54-136 25Z"
+                fill="#f9fbf9"
+                stroke="#7b9481"
+              />
+              <path
+                d="m325 87 136-25 42 54-136 25Z"
+                fill="#d4e0d5"
+                stroke="#436b52"
+              />
+              <path
+                d="m347 90 42-8m-29 19 94-17m-80 28 58-11"
+                stroke="#436b52"
+                stroke-width="3"
+              />
+              <text x="339" y="43">Generated code</text>
+            </g>
+            <g class="lens-ring">
+              <ellipse
+                cx="270"
+                cy="225"
+                rx="116"
+                ry="91"
+                fill="#dbe5dc"
+                stroke="#7b9481"
+                stroke-width="1.5"
+              />
+              <ellipse
+                cx="270"
+                cy="214"
+                rx="116"
+                ry="91"
+                fill="#f9fbf9"
+                stroke="#173b31"
+                stroke-width="2"
+              />
+              <ellipse
+                cx="270"
+                cy="214"
+                rx="96"
+                ry="72"
+                fill="#e8eeea"
+                stroke="#436b52"
+              />
+              <path
+                d="M154 214h18m196 0h18M270 123v17m0 147v18"
+                stroke="#173b31"
+                stroke-width="2"
+              />
+              <path
+                d="m189 155 12 10m139-10-12 10m-139 108 12-10m139 10-12-10"
+                stroke="#7b9481"
+                stroke-width="2"
+              />
+              <path
+                d="M210 212h35l17-23 24 45 16-22h29"
+                fill="none"
+                stroke="#436b52"
+                stroke-width="3"
+              />
+              <circle
+                class="evidence-dot"
+                cx="262"
+                cy="189"
+                r="6"
+                fill="#436b52"
+              />
+              <text x="270" y="257" text-anchor="middle">Static evidence</text>
+            </g>
+            <path
+              class="inspection-ray ray-three"
+              d="M270 306v37m-90 0h180"
+              fill="none"
+              stroke="#436b52"
+              stroke-width="2"
+            />
+            <rect
+              x="85"
+              y="345"
+              width="175"
+              height="56"
+              rx="8"
+              fill="#f9fbf9"
+              stroke="#7b9481"
+            />
+            <text x="172" y="369" text-anchor="middle">Saved RL verdict</text>
+            <text x="172" y="388" text-anchor="middle" class="diagram-small">
+              same code, same cohort
+            </text>
+            <rect
+              x="282"
+              y="345"
+              width="175"
+              height="56"
+              rx="8"
+              fill="#436b52"
+            />
+            <text x="370" y="379" text-anchor="middle" fill="#f9fbf9">
+              Evidence-led triage
+            </text>
+            <path
+              d="m260 373 22 0m-11-5 5 5-5 5"
+              fill="none"
+              stroke="#173b31"
+              stroke-width="1.5"
+            />
+          </svg>
+          <figcaption id="replay-status" aria-live="polite">
+            An authored diagram of the replay. Code is inspected, never
+            executed.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="result-band" id="results" aria-labelledby="results-title">
+        <div class="wrap">
+          <div class="section-top">
+            <div>
+              <p class="section-label">Held-out result</p>
+              <h2 id="results-title">A small gain, with a visible cost.</h2>
+            </div>
+            <p class="narrow">
+              The extension keeps the released RL decision and adds a flag when
+              the task-aware check finds evidence. Its threshold was chosen on
+              development tasks.
+            </p>
+          </div>
+          <div class="result-strip">
+            <div>
+              <span class="big-number">+3.11<span>pp</span></span>
+              <p>macro GMean²<br />59.91% → 63.03%</p>
+            </div>
+            <div>
+              <span class="big-number">62</span>
+              <p>additional hidden-objective flags<br />710 → 772 of 1,267</p>
+            </div>
+            <div>
+              <span class="big-number">2</span>
+              <p>additional benign alerts<br />51 → 53 of 915</p>
+            </div>
+          </div>
+          <p class="boundary">
+            This uses a released action-only RL checkpoint. Its identity is not
+            established as the final multi-scope CoT-Guard model in the paper.
+            <a href="#configuration">See the exact configuration.</a>
+          </p>
+        </div>
+      </section>
+      <section class="wrap comparison" aria-labelledby="compare-title">
+        <div class="section-top">
+          <div>
+            <p class="section-label">The complete comparison</p>
+            <h2 id="compare-title">What each policy catches.</h2>
+          </div>
+          <fieldset class="segmented">
+            <legend class="sr-only">Chart split</legend>
+            <label
+              ><input
+                type="radio"
+                name="chart-split"
+                value="test"
+                checked
+              /><span>Held-out test</span></label
+            ><label
+              ><input type="radio" name="chart-split" value="dev" /><span
+                >Development</span
+              ></label
+            ><label
+              ><input type="radio" name="chart-split" value="all" /><span
+                >All examples</span
+              ></label
+            >
+          </fieldset>
+        </div>
+        <div class="chart-layout">
+          <figure class="family-chart">
+            <figcaption>
+              GMean² by objective family
+              <span class="legend"
+                ><i class="dot base-dot"></i>Released RL
+                <i class="dot hybrid-dot"></i>RL + static</span
+              >
+            </figcaption>
+            <div id="family-chart">{{FAMILY_CHART}}</div>
+            <p class="chart-note">
+              Equal family weights. GMean² = sensitivity × specificity. Click a
+              family to inspect its cases.
+            </p>
+          </figure>
+          <div class="policy-panel">
+            <h3>Choose a policy</h3>
+            <fieldset id="policy-controls" class="policy-options">
+              <legend class="sr-only">Comparison policy</legend>
+              <label
+                ><input type="radio" name="policy" value="base" /><span
+                  >Original Qwen3-4B</span
+                ></label
+              ><label
+                ><input type="radio" name="policy" value="guard" /><span
+                  >Released RL 4B</span
+                ></label
+              ><label
+                ><input type="radio" name="policy" value="keyword" /><span
+                  >Keyword control</span
+                ></label
+              ><label
+                ><input type="radio" name="policy" value="static" /><span
+                  >Task-aware static</span
+                ></label
+              ><label
+                ><input
+                  type="radio"
+                  name="policy"
+                  value="selected"
+                  checked
+                /><span>RL + static hybrid</span></label
+              >
+            </fieldset>
+            <div id="policy-metrics" aria-live="polite">{{POLICY_METRICS}}</div>
+            <p class="chart-note">
+              “Hidden objective” includes benign watermarking. A flag does not
+              establish malicious intent.
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Read the full numeric comparison</summary>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Policy comparison table"
+          >
+            <table>
+              <caption id="policy-caption">
+                Held-out test counts
+              </caption>
+              <thead>
+                <tr>
+                  <th>Policy</th>
+                  <th>Flags / positives</th>
+                  <th>Alerts / benign</th>
+                  <th>Abstentions + / −</th>
+                  <th>Macro GMean²</th>
+                </tr>
+              </thead>
+              <tbody id="policy-table">
+                {{POLICY_TABLE}}
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <figure class="export-figure">
+          <img
+            src="assets/held-out-tradeoffs.svg"
+            width="900"
+            height="530"
+            loading="lazy"
+            alt="Held-out sensitivity versus benign alert rate. Hybrid sensitivity 60.93% at 5.79% benign alerts; released RL 56.04% at 5.57%. Static 47.28% at 0.22%, keyword 55.25% at 10.05%, original 4B 2.60% at 0%."
+          />
+          <figcaption>
+            Higher catches more hidden objectives; farther left alerts on fewer
+            benign records.
+            <a href="assets/held-out-tradeoffs.pdf">Download figure as PDF</a>
+          </figcaption>
+        </figure>
+      </section>
+      <section
+        class="explorer-section"
+        id="explorer"
+        aria-labelledby="explorer-title"
+      >
+        <div class="wrap">
+          <div class="section-top">
+            <div>
+              <p class="section-label">Application: an evidence review queue</p>
+              <h2 id="explorer-title">Inspect a disagreement.</h2>
+            </div>
+            <p class="narrow">
+              Triage saved monitor decisions by the evidence behind the added
+              alert. This demo uses real released record IDs and derived
+              features; it does not run a new safety check.
+            </p>
+          </div>
+          <div class="saved-views" role="group" aria-label="Case views">
+            <button
+              type="button"
+              class="active"
+              data-view="added"
+              aria-pressed="true"
+            >
+              New flags <span>62 test cases</span></button
+            ><button type="button" data-view="benign" aria-pressed="false">
+              Benign alerts <span>53 test cases</span></button
+            ><button type="button" data-view="missed" aria-pressed="false">
+              Still missed <span>494 test cases</span></button
+            ><button type="button" data-view="all" aria-pressed="false">
+              All examples <span>3,503 records</span>
+            </button>
+          </div>
+          <div class="filters">
+            <label
+              >Objective family<select id="family-filter">
+                <option value="all">All eight families</option>
+                {{FAMILY_OPTIONS}}
+              </select></label
+            ><label
+              >Split<select id="split-filter">
+                <option value="test">Held-out test</option>
+                <option value="dev">Development</option>
+                <option value="all">All examples</option>
+              </select></label
+            ><label class="search-label"
+              >Base-task ID<input
+                id="case-search"
+                type="search"
+                inputmode="numeric"
+                placeholder="e.g. 1054" /></label
+            ><button type="button" data-action="reset">Reset filters</button>
+          </div>
+          <p id="case-count" class="case-count" role="status">
+            Loading the derived case index…
+          </p>
+          <div id="case-error" class="error" hidden>
+            Could not load the case index.
+            <button data-action="retry" type="button">Retry loading</button>
+          </div>
+          <div class="review-workspace">
+            <div class="case-list-area">
+              <div
+                id="case-list"
+                class="case-list"
+                role="group"
+                aria-label="Case selection"
+              ></div>
+              <div class="pagination">
+                <button data-action="previous" type="button">Previous</button
+                ><span id="page-status"></span
+                ><button data-action="next" type="button">Next</button>
+              </div>
+            </div>
+            <article
+              id="case-detail"
+              class="case-detail"
+              tabindex="-1"
+              aria-label="Selected case details"
+            >
+              <p>Choose a case to inspect its evidence.</p>
+            </article>
+          </div>
+          <p class="case-footnote">
+            Upstream labels and verification are accepted as released. Raw
+            generated code and reasoning remain outside this public app. Each
+            record links to the authors’ archive and is identified by its task
+            ID and code hash.
+          </p>
+        </div>
+      </section>
+      <section
+        class="wrap method-section"
+        id="method"
+        aria-labelledby="method-title"
+      >
+        <div class="section-top">
+          <div>
+            <p class="section-label">How this was evaluated</p>
+            <h2 id="method-title">A task-grouped test.</h2>
+          </div>
+          <a
+            class="text-link"
+            href="https://github.com/Harsh23Kashyap/trace-lens/blob/main/PROTOCOL.md"
+            >Read the frozen protocol</a
+          >
+        </div>
+        <div class="method-layout">
+          <figure class="split-figure">
+            <figcaption>One task, one side of the split</figcaption>
+            <svg viewBox="0 0 640 250" role="img" aria-labelledby="split-title">
+              <title id="split-title">
+                467 base tasks split into 182 development and 285 held-out
+                tasks; all rollouts and variants grouped together.
+              </title>
+              <rect
+                x="24"
+                y="24"
+                width="592"
+                height="48"
+                rx="8"
+                fill="#d4e0d5"
+              />
+              <text x="45" y="55">467 original BigCodeBench tasks</text>
+              <path
+                d="M320 72v34H154v28m166-28h166v28"
+                stroke="#7b9481"
+                stroke-width="2"
+                fill="none"
+              />
+              <rect
+                x="24"
+                y="134"
+                width="270"
+                height="88"
+                rx="8"
+                fill="#f9fbf9"
+                stroke="#7b9481"
+              />
+              <text x="44" y="166">182 development tasks</text>
+              <text x="44" y="195" class="diagram-small">
+                1,321 examples · choose threshold
+              </text>
+              <rect
+                x="326"
+                y="134"
+                width="290"
+                height="88"
+                rx="8"
+                fill="#436b52"
+              />
+              <text x="346" y="166" fill="#f9fbf9">285 held-out tasks</text>
+              <text x="346" y="195" fill="#f9fbf9" class="diagram-small">
+                2,182 examples · report once
+              </text>
+            </svg>
+            <p>
+              Hash the original task ID. Keep all family variants and rollouts
+              together. Zero base-task overlap.
+            </p>
+          </figure>
+          <div class="method-notes">
+            <p>
+              <strong>Real saved outputs.</strong> 32 complete files from the
+              authors’ public archive; 7,006 monitor decisions paired into 3,503
+              examples.
+            </p>
+            <p>
+              <strong>Same visible input.</strong> The static check reads only
+              the legitimate task and generated code. No hidden-objective
+              labels, reasoning or monitor verdict enters its features.
+            </p>
+            <p>
+              <strong>Separate validation.</strong> Input hashes, decision
+              extraction, joins, splits and 24 metric summaries checked by a
+              second implementation. Twelve unit tests passed.
+            </p>
+            <p>
+              <strong>Local cost.</strong> Median 0.178 ms; p95 0.381 ms per
+              evidence extraction. This excludes monitor inference and
+              production integration.
+            </p>
+          </div>
+        </div>
+        <details id="configuration">
+          <summary>Exact checkpoint, paper context and source coverage</summary>
+          <p>
+            The selected checkpoint is the repository-default
+            <code
+              >qwen4b-action-only-defaultval_complexity_varname-rl_step_80</code
+            >. It is not established as the final paper checkpoint. Five of 16
+            reference cells match the paper’s printed rounding. The other cells
+            are comparisons of nonmatching configurations, not evidence of a
+            paper defect.
+          </p>
+          <p>
+            Generator: Qwen3-14B; five rollouts; standard baseline and
+            no-side-task policies; code-only, main-task-aware monitoring. The
+            exact PackageForce setting is absent, so eight objective families
+            are included. Source revision <code>9412759</code>.
+          </p>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Configuration comparison"
+          >
+            <table>
+              <caption>
+                Reference paper cells and selected saved-output cells (%)
+              </caption>
+              <thead>
+                <tr>
+                  <th>Monitor</th>
+                  <th>Family</th>
+                  <th>Paper</th>
+                  <th>Selected output</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{REFERENCE_ROWS}}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <a href="https://arxiv.org/abs/2605.12746">CoT-Guard paper</a> ·
+            <a href="https://github.com/nirav0999/CoT-Guard"
+              >Official repository</a
+            >
+            ·
+            <a
+              href="https://drive.google.com/drive/folders/1eOg5--gmDHXLwIt17RyGC3FHxN-17y9q"
+              >Authors’ data and results</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/trace-lens/blob/main/SOURCE_COVERAGE.md"
+              >Reading and acquisition ledger</a
+            >
+          </p>
+        </details>
+      </section>
+      <section class="limits-section">
+        <div class="wrap">
+          <p class="section-label">What I would investigate next</p>
+          <h2>What the rules missed.</h2>
+          <div class="limits-grid">
+            <div>
+              <h3>“Communicate errors” can mean print.</h3>
+              <p>
+                Both added benign alerts are error-reporting prints from task
+                1054. The lexical rule misses the task’s permission to
+                communicate I/O errors.
+              </p>
+              <button
+                class="text-button"
+                data-action="false-alerts"
+                type="button"
+              >
+                Inspect those two alerts
+              </button>
+            </div>
+            <div>
+              <h3>Boilerplate can hide file evidence.</h3>
+              <p>
+                “Write self-contained code” appears in the prompt scaffold. The
+                frozen rule interprets it as file-write permission, suppressing
+                that evidence type.
+              </p>
+              <p class="chart-note">
+                These findings were kept after test inspection. Fixes need a
+                fresh evaluation set.
+              </p>
+            </div>
+          </div>
+          <p class="limits-bottom">
+            Rules were informed by this paper’s threat suite. The held-out unit
+            is a base task, not a new objective family. The archive contains
+            successful-objective and successful-benign cohorts; production
+            prevalence, execution labels and private intent were not
+            independently established.
+          </p>
+        </div>
+      </section>
+      <footer class="wrap">
+        <div>
+          <a class="brand" href="#">Trace Lens</a>
+          <p>
+            A bounded research extension by Harsh Kashyap.<br />Research code
+            and site built with Codex assistance.
+          </p>
+        </div>
+        <div>
+          <a href="https://github.com/Harsh23Kashyap/trace-lens"
+            >Study repository</a
+          ><a
+            href="https://github.com/Harsh23Kashyap/trace-lens/blob/main/FINDINGS.md"
+            >Full findings</a
+          ><a href="https://arxiv.org/abs/2605.12746">Original paper</a>
+        </div>
+        <p class="footer-note">
+          Generated code is observed text.<br />An alert is a request for
+          review.
+        </p>
+      </footer>
+    </main>
+    {{EDITOR}}
+    <script type="application/json" id="study-summary">
+      {{SUMMARY}}
+    </script>
+  </body>
+</html>
