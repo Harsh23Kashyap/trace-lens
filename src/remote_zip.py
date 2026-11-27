@@ -121,7 +121,10 @@ def main():
     parser.add_argument("--member", action="append", default=[])
     parser.add_argument("--selected", action="store_true")
     args = parser.parse_args()
+    (ROOT / "source").mkdir(exist_ok=True)
     remote = RangeReader()
+    frozen_members = {}
+    frozen_hashes = {}
     if args.selected:
         args.member = [
             x["path"]
@@ -129,6 +132,19 @@ def main():
                 (ROOT / "results/acquisition-selection.json").read_text()
             )
         ]
+        frozen_members = {
+            item["path"]: item
+            for item in json.loads(
+                (ROOT / "results/acquisition-selection.json").read_text()
+            )
+        }
+        if (ROOT / "results/summary.json").exists():
+            frozen_hashes = {
+                item["path"]: item["sha256"]
+                for item in json.loads((ROOT / "results/summary.json").read_text())[
+                    "inputs"
+                ]
+            }
     with zipfile.ZipFile(remote) as archive:
         if not args.member:
             rows = [
@@ -153,6 +169,14 @@ def main():
             )
         for name in args.member:
             info = archive.getinfo(name)
+            if name in frozen_members:
+                frozen = frozen_members[name]
+                if (info.file_size, info.compress_size, f"{info.CRC:08x}") != (
+                    frozen["bytes"],
+                    frozen["compressed"],
+                    frozen["crc32"],
+                ):
+                    raise ValueError("Archive member differs from frozen selection")
             if info.file_size > 128 * 1024 * 1024:
                 raise ValueError("Member uncompressed size exceeds budget")
             destination = ROOT / "source/released" / name
@@ -175,6 +199,11 @@ def main():
             data = archive.read(
                 info
             )  # zipfile checks member CRC without executing payloads
+            if (
+                name in frozen_hashes
+                and hashlib.sha256(data).hexdigest() != frozen_hashes[name]
+            ):
+                raise ValueError("Acquired input differs from the recorded source hash")
             destination.write_bytes(data)
             print(
                 json.dumps(

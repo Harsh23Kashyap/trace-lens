@@ -24,7 +24,7 @@ plt.rcParams.update(
         "figure.facecolor": "#f9fbf9",
         "axes.facecolor": "#f9fbf9",
         "savefig.facecolor": "#f9fbf9",
-        "svg.fonttype": "none",
+        "svg.fonttype": "path",
     }
 )
 
@@ -81,9 +81,10 @@ def main():
     ax.xaxis.set_major_formatter(PercentFormatter(1))
     ax.yaxis.set_major_formatter(PercentFormatter(1))
     ax.grid(alpha=0.18, zorder=0)
+    fig.subplots_adjust(bottom=0.28)
     fig.text(
         0.12,
-        -0.02,
+        0.02,
         "1,267 hidden-objective and 915 benign cohort records. Task-grouped test split.\nSaved decisions; the released action-only RL checkpoint is not established as the final paper model.",
         fontsize=9,
         color="#4e625a",
@@ -116,9 +117,10 @@ def main():
     ax.tick_params(axis="y", length=0)
     ax.grid(axis="x", alpha=0.15)
     ax.set_axisbelow(True)
+    fig.subplots_adjust(bottom=0.28)
     fig.text(
         0.12,
-        -0.03,
+        0.02,
         "All 3,503 cohort rows; multiple cues can occur in one row. Zero file-write cues are a known\nscaffold-matching blind spot, not evidence that file writes are absent.",
         fontsize=9,
         color="#4e625a",

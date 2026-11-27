@@ -131,8 +131,9 @@
           )
           .join("")
       : '<div class="empty">No cases match these filters.<br><button class="small" type="button" data-action="reset">Reset filters</button></div>';
-    document.getElementById("page-status").textContent =
-      `${page + 1} / ${pages}`;
+    document.getElementById("page-status").textContent = matches.length
+      ? `${page + 1} / ${pages}`
+      : "0 cases";
     document.querySelector('[data-action="previous"]').disabled = page === 0;
     document.querySelector('[data-action="next"]').disabled = page >= pages - 1;
     showDetail(matches.find((r) => r.id === selected));
