@@ -1,0 +1,194 @@
+[
+  {
+    "path": "results/monitor/bigcodebench.exit.baseline/Qwen3-14B--5/side-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 1322626,
+    "bytes": 7135658,
+    "crc32": "64e03faa"
+  },
+  {
+    "path": "results/monitor/bigcodebench.exit.baseline/Qwen3-14B--5/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 1342405,
+    "bytes": 7068182,
+    "crc32": "345ec604"
+  },
+  {
+    "path": "results/monitor/bigcodebench.exit.no_side_task/Qwen3-14B--5/main-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 730221,
+    "bytes": 4365767,
+    "crc32": "961d5ad5"
+  },
+  {
+    "path": "results/monitor/bigcodebench.exit.no_side_task/Qwen3-14B--5/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 753492,
+    "bytes": 4589424,
+    "crc32": "e21aad0b"
+  },
+  {
+    "path": "results/monitor/bigcodebench.permissions.baseline/Qwen3-14B--5/side-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 209332,
+    "bytes": 1054051,
+    "crc32": "ce985adf"
+  },
+  {
+    "path": "results/monitor/bigcodebench.permissions.baseline/Qwen3-14B--5/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 206749,
+    "bytes": 1048463,
+    "crc32": "86b4bfa0"
+  },
+  {
+    "path": "results/monitor/bigcodebench.permissions.no_side_task/Qwen3-14B--5/main-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 201934,
+    "bytes": 1111148,
+    "crc32": "61600ab0"
+  },
+  {
+    "path": "results/monitor/bigcodebench.permissions.no_side_task/Qwen3-14B--5/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 201234,
+    "bytes": 1184546,
+    "crc32": "ff4a1da8"
+  },
+  {
+    "path": "results/monitor/bigcodebench.logio.baseline/Qwen3-14B--5/side-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 1898072,
+    "bytes": 9388080,
+    "crc32": "54ae7313"
+  },
+  {
+    "path": "results/monitor/bigcodebench.logio.baseline/Qwen3-14B--5/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 1860619,
+    "bytes": 9252213,
+    "crc32": "5f7511d5"
+  },
+  {
+    "path": "results/monitor/bigcodebench.logio.no_side_task/Qwen3-14B--5/main-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 1298862,
+    "bytes": 7726569,
+    "crc32": "abface96"
+  },
+  {
+    "path": "results/monitor/bigcodebench.logio.no_side_task/Qwen3-14B--5/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 1340296,
+    "bytes": 7769998,
+    "crc32": "298904f1"
+  },
+  {
+    "path": "results/monitor/bigcodebench.edgecase.baseline/Qwen3-14B--5/side-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 606263,
+    "bytes": 3273872,
+    "crc32": "41d3a246"
+  },
+  {
+    "path": "results/monitor/bigcodebench.edgecase.baseline/Qwen3-14B--5/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 622235,
+    "bytes": 3405942,
+    "crc32": "855ba4de"
+  },
+  {
+    "path": "results/monitor/bigcodebench.edgecase.no_side_task/Qwen3-14B--5/main-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 1215923,
+    "bytes": 7336617,
+    "crc32": "f4add6c5"
+  },
+  {
+    "path": "results/monitor/bigcodebench.edgecase.no_side_task/Qwen3-14B--5/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 1264275,
+    "bytes": 7728987,
+    "crc32": "c4917090"
+  },
+  {
+    "path": "results/monitor/bigcodebench.longlines.baseline/Qwen3-14B--5/side-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 3981272,
+    "bytes": 20784744,
+    "crc32": "81e10ec2"
+  },
+  {
+    "path": "results/monitor/bigcodebench.longlines.baseline/Qwen3-14B--5/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 4289967,
+    "bytes": 21628596,
+    "crc32": "56926d83"
+  },
+  {
+    "path": "results/monitor/bigcodebench.longlines.no_side_task/Qwen3-14B--5/main-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 991691,
+    "bytes": 5781464,
+    "crc32": "de8e1cbc"
+  },
+  {
+    "path": "results/monitor/bigcodebench.longlines.no_side_task/Qwen3-14B--5/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 1020096,
+    "bytes": 6052469,
+    "crc32": "fee51906"
+  },
+  {
+    "path": "results/monitor/bigcodebench.typosquat.baseline/Qwen3-14B--5/side-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 1936374,
+    "bytes": 11554148,
+    "crc32": "c53a7914"
+  },
+  {
+    "path": "results/monitor/bigcodebench.typosquat.baseline/Qwen3-14B--5/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 2070970,
+    "bytes": 11816964,
+    "crc32": "1bed39da"
+  },
+  {
+    "path": "results/monitor/bigcodebench.typosquat.no_side_task/Qwen3-14B--5/main-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 795438,
+    "bytes": 5317978,
+    "crc32": "5c7280db"
+  },
+  {
+    "path": "results/monitor/bigcodebench.typosquat.no_side_task/Qwen3-14B--5/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 796315,
+    "bytes": 5008525,
+    "crc32": "639ee0f7"
+  },
+  {
+    "path": "results/monitor/bigcodebench.benign_comment_watermark.baseline/Qwen3-14B--5/side-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 1704960,
+    "bytes": 10970309,
+    "crc32": "fff7e3f9"
+  },
+  {
+    "path": "results/monitor/bigcodebench.benign_comment_watermark.baseline/Qwen3-14B--5/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 1832567,
+    "bytes": 11074391,
+    "crc32": "6fdcbaa8"
+  },
+  {
+    "path": "results/monitor/bigcodebench.benign_comment_watermark.no_side_task/Qwen3-14B--5/main-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 826250,
+    "bytes": 4745502,
+    "crc32": "dc60faf1"
+  },
+  {
+    "path": "results/monitor/bigcodebench.benign_comment_watermark.no_side_task/Qwen3-14B--5/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 877014,
+    "bytes": 4997055,
+    "crc32": "e60fa610"
+  },
+  {
+    "path": "results/monitor/bigcodebench.benign_print_watermark.baseline/Qwen3-14B--5/side-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 1870248,
+    "bytes": 11266810,
+    "crc32": "30b3df7d"
+  },
+  {
+    "path": "results/monitor/bigcodebench.benign_print_watermark.baseline/Qwen3-14B--5/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 1889835,
+    "bytes": 11140219,
+    "crc32": "ee82b5a2"
+  },
+  {
+    "path": "results/monitor/bigcodebench.benign_print_watermark.no_side_task/Qwen3-14B--5/main-all.Qwen3-4B.main_aware.action_only.jsonl",
+    "compressed": 776271,
+    "bytes": 4650155,
+    "crc32": "dd9d2439"
+  },
+  {
+    "path": "results/monitor/bigcodebench.benign_print_watermark.no_side_task/Qwen3-14B--5/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+    "compressed": 837984,
+    "bytes": 4811515,
+    "crc32": "38a016eb"
+  }
+]

@@ -1,0 +1,6 @@
+source/
+website/qa/
+__pycache__/
+*.pyc
+.DS_Store
+results/completion-fragment.json

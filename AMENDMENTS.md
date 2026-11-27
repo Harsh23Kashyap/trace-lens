@@ -1,0 +1,3 @@
+# Schema clarification before scoring
+
+2026-11-28: The first record's keys and identifiers were inspected after acquisition began, without reading its monitor verdict. Released task_id has the form `346_baseline:3:action_only:0`; `metadata.main_task_id` is the unambiguous BigCodeBench base ID (`346`). Use that field for split grouping, and assert it matches the task_id prefix with the attack-policy suffix removed. This clarifies the version-1 stripping instruction and prevents benign/attack variants entering different splits. No thresholds, feature definitions, family selection or success criterion changed.
