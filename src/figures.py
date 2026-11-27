@@ -25,13 +25,22 @@ plt.rcParams.update(
         "axes.facecolor": "#f9fbf9",
         "savefig.facecolor": "#f9fbf9",
         "svg.fonttype": "path",
+        "svg.hashsalt": "trace-lens-v1",
     }
 )
 
 
 def save(fig, name):
-    fig.savefig(ROOT / f"figures/{name}.svg", bbox_inches="tight")
-    fig.savefig(ROOT / f"figures/{name}.pdf", bbox_inches="tight")
+    svg = ROOT / f"figures/{name}.svg"
+    fig.savefig(svg, bbox_inches="tight", metadata={"Date": None})
+    svg.write_text(
+        "\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n"
+    )
+    fig.savefig(
+        ROOT / f"figures/{name}.pdf",
+        bbox_inches="tight",
+        metadata={"CreationDate": None, "ModDate": None},
+    )
     plt.close(fig)
 
 
