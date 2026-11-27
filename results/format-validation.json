@@ -1,0 +1,15 @@
+{
+  "tool": "ruff format",
+  "ast_unchanged": [
+    "src/remote_zip.py",
+    "src/validate.py",
+    "src/figures.py",
+    "src/build_site.py",
+    "src/evidence.py",
+    "src/study.py",
+    "tests/test_study.py",
+    "tests/test_evidence.py"
+  ],
+  "count": 8,
+  "scope": "Formatting after frozen run; ASTs identical"
+}
