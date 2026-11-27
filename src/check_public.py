@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = {
@@ -111,7 +112,7 @@ def main():
     )
     for path in page.assets:
         if not path.startswith(("http:", "https:", "data:")):
-            assert (ROOT / "website" / path).is_file(), path
+            assert (ROOT / "website" / urlsplit(path).path).is_file(), path
     for source in page.scripts:
         with tempfile.NamedTemporaryFile(suffix=".js", mode="w") as f:
             f.write(source)

@@ -1,7 +1,7 @@
 """Build a static app from the validated derived outputs."""
 
 from pathlib import Path
-import html
+import hashlib
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +55,11 @@ def main():
     }
     for key, value in values.items():
         template = template.replace("{{" + key + "}}", value)
+    for asset in ["app.js", "assets/held-out-tradeoffs.svg"]:
+        version = hashlib.sha256((ROOT / "website" / asset).read_bytes()).hexdigest()[
+            :12
+        ]
+        template = template.replace(f'src="{asset}"', f'src="{asset}?v={version}"')
     assert "{{" not in template
     (ROOT / "website/index.html").write_text(template)
     keys = [
