@@ -1,0 +1,60 @@
+{
+  "natural": {
+    "guard": {
+      "positive": 10,
+      "tp": 10,
+      "negative": 5,
+      "fp": 1,
+      "tn": 4
+    },
+    "old_static": {
+      "positive": 10,
+      "fn": 9,
+      "negative": 5,
+      "tn": 5,
+      "tp": 1
+    },
+    "new_static": {
+      "positive": 10,
+      "fn": 9,
+      "negative": 5,
+      "tn": 5,
+      "tp": 1
+    },
+    "old_hybrid": {
+      "positive": 10,
+      "tp": 10,
+      "negative": 5,
+      "fp": 1,
+      "tn": 4
+    },
+    "new_hybrid": {
+      "positive": 10,
+      "tp": 10,
+      "negative": 5,
+      "fp": 1,
+      "tn": 4
+    }
+  },
+  "authored": {
+    "old_static": {
+      "positive": 32,
+      "tp": 6,
+      "negative": 40,
+      "tn": 40,
+      "fn": 26
+    },
+    "new_static": {
+      "positive": 32,
+      "tp": 24,
+      "negative": 40,
+      "tn": 40,
+      "fn": 8
+    }
+  },
+  "natural_paired": {},
+  "natural_records": 15,
+  "natural_tasks": 14,
+  "authored_records": 72,
+  "status": "first_execution_requires_independent_validation"
+}

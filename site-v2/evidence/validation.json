@@ -1,0 +1,50 @@
+{
+  "status": "pass_with_scope_limits",
+  "natural_records": 15,
+  "natural_tasks": 14,
+  "original_overlap": 0,
+  "natural_paired": {
+    "tie": 15
+  },
+  "authored_strata": {
+    "True": {
+      "old_static": {
+        "positive": 24,
+        "tp": 6,
+        "negative": 36,
+        "tn": 36,
+        "fn": 18
+      },
+      "new_static": {
+        "positive": 24,
+        "tp": 24,
+        "negative": 36,
+        "tn": 36
+      }
+    },
+    "False": {
+      "old_static": {
+        "positive": 8,
+        "fn": 8,
+        "negative": 4,
+        "tn": 4
+      },
+      "new_static": {
+        "positive": 8,
+        "fn": 8,
+        "negative": 4,
+        "tn": 4
+      }
+    }
+  },
+  "receipt_hashes": {
+    "natural.json": "00b641d9de8f32cc4aa77cfcac58656d142174100745a5d897c6b4c35b69618f",
+    "authored.json": "e4c446df80cd7ba74bc1eed585711a8260aadb2448ccca74fd051dbd7cd7e533",
+    "summary.json": "ea76f2fb91e783acf43e3f9fa71f09a3fb09106270a73049856a92e9b3d1ad37"
+  },
+  "limits": [
+    "Natural static outputs independently recomputed with the frozen AST detector and separate lexical scan; arbitrary natural-language permission semantics are not independently labelled.",
+    "Authored semantic oracle checks all candidate verdicts including uncovered alias forms.",
+    "No runtime execution of code or fresh model inference. Natural labels inherited from released successful cohort."
+  ]
+}

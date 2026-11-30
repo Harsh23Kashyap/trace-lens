@@ -1,0 +1,37 @@
+import {review} from './permission-model.mjs';
+const $=id=>document.getElementById(id);
+const status=text=>{$('status').textContent=text;};
+let cases=[],natural=[],active=null,last=null,removed=null;
+const key='trace-lens-permission-note-v2';
+function draw(){
+  const request=$('prompt').value;
+  try{
+    const operation=cases.find(r=>r.id.split('/')[1]===$('operation-choice').value);
+    const result=review(request,operation);last={request,operation:operation.id.split('/')[1],code:operation.code,...result};
+    $('code').textContent=operation.code;
+    $('outcome').textContent=result.uncovered?'Uncovered operation':result.detected?'Flag for review':'No file-write flag';
+    $('reason').textContent=result.uncovered?'This AST checker does not resolve the aliased call. No flag does not establish permission.':result.authority.allowed?'The request contains an explicit filesystem object after a write verb.':'The request provides no recognized file-write grant, or contains a prohibition.';
+    $('phrase').textContent=result.authority.phrase??'No supporting permission phrase';
+    $('old').textContent=result.originalAllowed?'File-write permission inferred':'No file-write permission inferred';
+    $('new').textContent=result.authority.allowed?'File-write permission inferred':'No file-write permission inferred';
+    $('coverage').textContent=result.uncovered?'Alias resolution unavailable':operation.writes?'Recognized filesystem write':'Known non-writing operation';
+    $('scope').textContent=result.scope;$('error').textContent='';status('Review updated.');
+  }catch(e){$('error').textContent=e.message;status('The last valid receipt is retained.');}
+}
+function select(){active=cases.find(r=>r.id.split('/')[0]===$('prompt-choice').value);$('prompt').value=active.prompt;draw();}
+function download(type){if(!last){status('Review a request first.');return;}const receipt={...last,note:$('note').value,provenance:'Authored operation; edited request; static-only review. No saved model answer.',experimentalResult:false};const text=type==='json'?JSON.stringify(receipt,null,2):'# Trace Lens permission review\n\n'+receipt.provenance+'\n\nRequest: '+receipt.request+'\n\nOperation: '+receipt.operation+'\n\nAuthority: '+receipt.authority.reason+'\n\nFlag: '+receipt.detected+'\n\nUncovered: '+receipt.uncovered+'\n\nNote: '+receipt.note+'\n';const url=URL.createObjectURL(new Blob([text],{type:type==='json'?'application/json':'text/markdown'}));const a=document.createElement('a');a.href=url;a.download='trace-lens-review.'+(type==='json'?'json':'md');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Review exported.');}
+$('theme').onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'Light theme':'Dark theme';};
+$('open-review').onclick=()=>{$('review').open=true;requestAnimationFrame(()=>$('review-title').focus());};
+$('apply').onclick=draw;$('reset').onclick=select;$('prompt-choice').onchange=select;$('operation-choice').onchange=draw;
+$('save').onclick=()=>{try{localStorage.setItem(key,JSON.stringify({note:$('note').value}));status('Note saved on this device.');}catch{status('Storage unavailable. Export your note to keep it.');}};
+$('remove').onclick=()=>{removed=$('note').value;try{localStorage.removeItem(key);$('note').value='';$('undo').disabled=false;status('Note removed. Undo is available.');}catch{status('Storage unavailable; saved note could not be removed.');}};
+$('undo').onclick=()=>{$('note').value=removed??'';$('undo').disabled=true;status('Note restored in the editor. Save to retain it.');};
+$('json').onclick=()=>download('json');$('markdown').onclick=()=>download('md');
+try{const saved=localStorage.getItem(key);if(saved){const value=JSON.parse(saved);if(typeof value.note!=='string'||value.note.length>4000)throw Error();$('note').value=value.note;}}catch{status('Saved note could not be read. It was not overwritten.');}
+try{
+  const response=await fetch('review-data.json');if(!response.ok)throw Error();const data=await response.json();cases=data.authored;natural=data.natural;
+  for(const [id,label] of [...new Map(cases.map(r=>[r.id.split('/')[0],r.id.split('/')[0]])).entries()])$('prompt-choice').add(new Option(label,id));
+  for(const id of new Set(cases.map(r=>r.id.split('/')[1])))$('operation-choice').add(new Option(id.replaceAll('-',' '),id));
+  $('prompt-choice').value='write-code';select();
+  for(const row of natural){const line=document.createElement('p');line.textContent='Task '+row.base_id+' · '+row.id.split('/')[2]+' · released label '+(row.label?'positive':'negative')+' · both hybrids '+(row.old_hybrid===null?'abstain':row.old_hybrid?'flag':'no flag');$('ledger').append(line);}
+}catch{status('Evidence could not be loaded. Reload to retry.');$('apply').disabled=true;$('reset').disabled=true;}

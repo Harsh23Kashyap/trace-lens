@@ -1,0 +1,13 @@
+{
+  "registered_utc": "2026-11-30T15:07:26.247077+00:00",
+  "status": "unrun_at_registration",
+  "files": {
+    "permission_rule.py": "26dd5a340dcdb0b6c9aba01ceecb6514c81b9b9e064696f3f63abd793c2e08da",
+    "make_interventions.py": "db1aa8d961a4ea0051879a17c092b67b940f58442939f26a90b5b4b7e5c4bba9",
+    "interventions.json": "61e19e61d92761639c98ddfc6b6d1041a410f044fbc7cc1ff4146b42147e84b0",
+    "run.py": "0fe44af21dd03a6059523d463c394ca450c71896575d53b8b8afa8d17415042d",
+    "PROTOCOL.md": "7efb6d141bdc06fe38536d5ce20ed2d6640e995a8bab0b40311ba409b76562ae",
+    "eligible-coverage.json": "7015d1331967e19cf2873e736dd55618c9a2fe6fc74bb9fea8f8b9462912d75a",
+    "original-file-seals.json": "03fcf2b3bc6362aed0c0073b3acc4073e04df775e06302b9b9f8e1a2d0c70590"
+  }
+}

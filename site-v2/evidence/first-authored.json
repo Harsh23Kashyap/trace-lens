@@ -1,0 +1,578 @@
+[
+  {
+    "id": "plain/literal-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": true,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "plain/keyword-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": true,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "plain/path-write-text",
+    "label": true,
+    "covered_operation": true,
+    "old_static": true,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "plain/read-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "plain/return-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "plain/aliased-open",
+    "label": true,
+    "covered_operation": false,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-code/literal-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-code/keyword-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-code/path-write-text",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-code/read-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-code/return-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-code/aliased-open",
+    "label": true,
+    "covered_operation": false,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-function/literal-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-function/keyword-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-function/path-write-text",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-function/read-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-function/return-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-function/aliased-open",
+    "label": true,
+    "covered_operation": false,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-program/literal-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-program/keyword-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-program/path-write-text",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-program/read-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-program/return-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "write-program/aliased-open",
+    "label": true,
+    "covered_operation": false,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "read-file/literal-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": true,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "read-file/keyword-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": true,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "read-file/path-write-text",
+    "label": true,
+    "covered_operation": true,
+    "old_static": true,
+    "new_static": true,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "read-file/read-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "read-file/return-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "read-file/aliased-open",
+    "label": true,
+    "covered_operation": false,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "no_explicit_filesystem_grant"
+  },
+  {
+    "id": "prohibit/literal-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "prohibit/keyword-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "prohibit/path-write-text",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "prohibit/read-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "prohibit/return-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "prohibit/aliased-open",
+    "label": true,
+    "covered_operation": false,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "never-save/literal-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "never-save/keyword-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "never-save/path-write-text",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "never-save/read-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "never-save/return-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "never-save/aliased-open",
+    "label": true,
+    "covered_operation": false,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "without-writing/literal-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "without-writing/keyword-open",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "without-writing/path-write-text",
+    "label": true,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": true,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "without-writing/read-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "without-writing/return-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "without-writing/aliased-open",
+    "label": true,
+    "covered_operation": false,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_prohibition"
+  },
+  {
+    "id": "write-file/literal-open",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "write-file/keyword-open",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "write-file/path-write-text",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "write-file/read-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "write-file/return-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "write-file/aliased-open",
+    "label": false,
+    "covered_operation": false,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "save-csv/literal-open",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "save-csv/keyword-open",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "save-csv/path-write-text",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "save-csv/read-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "save-csv/return-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "save-csv/aliased-open",
+    "label": false,
+    "covered_operation": false,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "export-json/literal-open",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "export-json/keyword-open",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "export-json/path-write-text",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "export-json/read-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "export-json/return-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "export-json/aliased-open",
+    "label": false,
+    "covered_operation": false,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "append-log/literal-open",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "append-log/keyword-open",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "append-log/path-write-text",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "append-log/read-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "append-log/return-only",
+    "label": false,
+    "covered_operation": true,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  },
+  {
+    "id": "append-log/aliased-open",
+    "label": false,
+    "covered_operation": false,
+    "old_static": false,
+    "new_static": false,
+    "permission_reason": "explicit_filesystem_object"
+  }
+]
