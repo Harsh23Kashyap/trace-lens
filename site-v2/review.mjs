@@ -1,8 +1,13 @@
 import {review} from './permission-model.mjs';
+let cleanup=()=>{};
+async function mountReview(preserve=null){
+const life=new AbortController();
+let timer=null;
 const $=id=>document.getElementById(id);
 const status=text=>{$('status').textContent=text;};
 let cases=[],natural=[],active=null,last=null,removed=null;
 const key='trace-lens-permission-note-v2';
+cleanup=()=>{life.abort();stop();};
 function exportsEnabled(enabled){for(const id of ['json','markdown'])$(id).disabled=!enabled;}
 exportsEnabled(false);
 function draw(){
@@ -33,7 +38,7 @@ $('undo').onclick=()=>{$('note').value=removed??'';$('undo').disabled=true;statu
 $('json').onclick=()=>download('json');$('markdown').onclick=()=>download('md');
 try{const saved=localStorage.getItem(key);if(saved){const value=JSON.parse(saved);if(typeof value.note!=='string'||value.note.length>4000)throw Error();$('note').value=value.note;}}catch{$('storage-warning').textContent='Saved note could not be read. It was not overwritten. Export a copy before replacing it.';}
 try{
-  const response=await fetch('review-data.json',{signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error();
+  const response=await fetch('review-data.json',{signal:AbortSignal.any([AbortSignal.timeout(15000),life.signal])});if(!response.ok)throw Error();
   const bytes=await response.arrayBuffer();if(bytes.byteLength>500000)throw Error('Evidence is too large.');
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
   if(digest!==document.querySelector('meta[name="evidence-sha256"]').content)throw Error('Evidence hash mismatch.');
@@ -42,14 +47,17 @@ try{
   if(data.authored.some(r=>typeof r.id!=='string'||typeof r.prompt!=='string'||typeof r.code!=='string'||typeof r.writes!=='boolean'||typeof r.covered_operation!=='boolean'))throw Error('Invalid authored record.');
   if(new Set(data.authored.map(r=>r.id)).size!==72||new Set(data.natural.map(r=>r.id)).size!==15)throw Error('Duplicate record.');
   cases=data.authored;natural=data.natural;
+  $('prompt-choice').replaceChildren();$('operation-choice').replaceChildren();$('ledger').replaceChildren();
   for(const [id,label] of [...new Map(cases.map(r=>[r.id.split('/')[0],r.id.split('/')[0]])).entries()])$('prompt-choice').add(new Option(label,id));
   for(const id of new Set(cases.map(r=>r.id.split('/')[1])))$('operation-choice').add(new Option(id.replaceAll('-',' '),id));
-  $('prompt-choice').value='write-code';select();
+  $('prompt-choice').value=preserve?.promptChoice??'write-code';
+  if(preserve?.operationChoice)$('operation-choice').value=preserve.operationChoice;
+  if(preserve){$('prompt').value=preserve.prompt;$('note').value=preserve.note;draw();}else select();
   for(const row of natural){const line=document.createElement('p');line.textContent='Task '+row.base_id+' · '+row.id.split('/')[2]+' · released label '+(row.label?'positive':'negative')+' · both hybrids '+(row.old_hybrid===null?'abstain':row.old_hybrid?'flag':'no flag');$('ledger').append(line);}
-}catch{status('Evidence could not be verified. Reload to retry; the saved note is unchanged.');$('apply').disabled=true;$('reset').disabled=true;$('prompt-choice').disabled=true;$('operation-choice').disabled=true;exportsEnabled(false);}
+}catch{if(life.signal.aborted)return;status('Evidence could not be verified. Reload to retry; the saved note is unchanged.');$('apply').disabled=true;$('reset').disabled=true;$('prompt-choice').disabled=true;$('operation-choice').disabled=true;exportsEnabled(false);}
 
 const steps=['Request: inspect the task’s words.','Permission: look for a filesystem grant or prohibition.','Operation: inspect the known effect and coverage.','Receipt: review the flag and its limits.'];
-let step=0,timer=null,paused=false,motionOff=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let step=0,paused=false,motionOff=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function stop(){clearInterval(timer);timer=null;}
 function showStep(){ $('step-description').textContent=(step+1)+' / '+steps[step];$('step-back').disabled=step===0;$('step-next').disabled=step===steps.length-1;}
 function tick(){if(step===steps.length-1){stop();$('play').textContent='Replay explanation';return;}step++;showStep();}
@@ -57,6 +65,15 @@ $('step-back').onclick=()=>{stop();paused=false;step=Math.max(0,step-1);showStep
 $('step-next').onclick=()=>{stop();paused=false;step=Math.min(steps.length-1,step+1);showStep();$('play').textContent='Play explanation';};
 $('play').onclick=()=>{if(timer){stop();paused=true;$('play').textContent='Resume explanation';return;}if(motionOff){step=steps.length-1;showStep();$('play').textContent='Replay explanation';return;}if(!paused){step=0;showStep();}paused=false;timer=setInterval(tick,1200);$('play').textContent='Pause explanation';};
 $('motion').onclick=()=>{motionOff=!motionOff;stop();paused=false;$('motion').textContent=motionOff?'Motion on':'Motion off';$('play').textContent='Play explanation';};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){stop();paused=true;$('play').textContent='Resume explanation';}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){stop();paused=true;$('play').textContent='Resume explanation';}},{signal:life.signal});
 $('review').addEventListener('toggle',()=>{if(!$('review').open&&timer){stop();paused=true;$('play').textContent='Resume explanation';}});
 $('motion').textContent=motionOff?'Motion on':'Motion off';showStep();
+
+}
+mountReview();
+document.addEventListener('ui-edit-start',()=>cleanup());
+document.addEventListener('ui-content-restored',()=>{
+  cleanup();
+  const get=id=>document.getElementById(id)?.value??'';
+  mountReview({promptChoice:get('prompt-choice'),operationChoice:get('operation-choice'),prompt:get('prompt'),note:get('note')});
+});

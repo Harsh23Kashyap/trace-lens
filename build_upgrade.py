@@ -24,7 +24,7 @@ def main():
     for name in ['PROTOCOL.md','FINDINGS.md','registration.json','validation.json','first-summary.json','first-authored.json','first-natural.json']:shutil.copyfile(V2/name,evidence/name)
     data={'authored':json.loads((V2/'interventions.json').read_text()),'natural':json.loads((V2/'first-natural.json').read_text())}
     (target/'review-data.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
-    html=(target/'index.html').read_text()
+    html=(target/'index.html').read_text().replace('<!--PAGE-TOOLS-->',(ROOT/'ui-src/page-tools.html').read_text()).replace('/*PAGE-STYLES*/',(ROOT/'ui-src/review.css').read_text())
     html=html.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="evidence-sha256" content="'+sha(target/'review-data.json')+'">')
     for name in ['review.css','review.mjs']:
         integrity='sha384-'+base64.b64encode(hashlib.sha384((target/name).read_bytes()).digest()).decode()
