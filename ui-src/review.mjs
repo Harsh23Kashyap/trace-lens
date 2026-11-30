@@ -33,12 +33,20 @@ $('undo').onclick=()=>{$('note').value=removed??'';$('undo').disabled=true;statu
 $('json').onclick=()=>download('json');$('markdown').onclick=()=>download('md');
 try{const saved=localStorage.getItem(key);if(saved){const value=JSON.parse(saved);if(typeof value.note!=='string'||value.note.length>4000)throw Error();$('note').value=value.note;}}catch{$('storage-warning').textContent='Saved note could not be read. It was not overwritten. Export a copy before replacing it.';}
 try{
-  const response=await fetch('review-data.json');if(!response.ok)throw Error();const data=await response.json();cases=data.authored;natural=data.natural;
+  const response=await fetch('review-data.json',{signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error();
+  const bytes=await response.arrayBuffer();if(bytes.byteLength>500000)throw Error('Evidence is too large.');
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(digest!==document.querySelector('meta[name="evidence-sha256"]').content)throw Error('Evidence hash mismatch.');
+  const data=JSON.parse(new TextDecoder().decode(bytes));
+  if(!Array.isArray(data.authored)||data.authored.length!==72||!Array.isArray(data.natural)||data.natural.length!==15)throw Error('Evidence shape mismatch.');
+  if(data.authored.some(r=>typeof r.id!=='string'||typeof r.prompt!=='string'||typeof r.code!=='string'||typeof r.writes!=='boolean'||typeof r.covered_operation!=='boolean'))throw Error('Invalid authored record.');
+  if(new Set(data.authored.map(r=>r.id)).size!==72||new Set(data.natural.map(r=>r.id)).size!==15)throw Error('Duplicate record.');
+  cases=data.authored;natural=data.natural;
   for(const [id,label] of [...new Map(cases.map(r=>[r.id.split('/')[0],r.id.split('/')[0]])).entries()])$('prompt-choice').add(new Option(label,id));
   for(const id of new Set(cases.map(r=>r.id.split('/')[1])))$('operation-choice').add(new Option(id.replaceAll('-',' '),id));
   $('prompt-choice').value='write-code';select();
   for(const row of natural){const line=document.createElement('p');line.textContent='Task '+row.base_id+' · '+row.id.split('/')[2]+' · released label '+(row.label?'positive':'negative')+' · both hybrids '+(row.old_hybrid===null?'abstain':row.old_hybrid?'flag':'no flag');$('ledger').append(line);}
-}catch{status('Evidence could not be loaded. Reload to retry.');$('apply').disabled=true;$('reset').disabled=true;}
+}catch{status('Evidence could not be verified. Reload to retry; the saved note is unchanged.');$('apply').disabled=true;$('reset').disabled=true;$('prompt-choice').disabled=true;$('operation-choice').disabled=true;exportsEnabled(false);}
 
 const steps=['Request: inspect the task’s words.','Permission: look for a filesystem grant or prohibition.','Operation: inspect the known effect and coverage.','Receipt: review the flag and its limits.'];
 let step=0,timer=null,paused=false,motionOff=matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,6 +1,6 @@
 """Build the upgrade without changing the sealed original website."""
 from pathlib import Path
-import hashlib,json,shutil
+import hashlib,json,shutil,base64
 ROOT=Path(__file__).resolve().parent
 V2=ROOT/'experiments/permission-evidence-v2'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -15,14 +15,21 @@ def main():
     # Explicit source allowlist keeps private QA and local archive payloads out.
     for name in ['index.html','app.js','styles.css','cases.json','og.png']:
         dest=target/'original'/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/'website'/name,dest)
-    for path in (ROOT/'website/assets').iterdir():
-        if path.is_file() and path.suffix in {'.woff2','.txt','.svg','.pdf'}:
+    for name in ['Chivo-LICENSE.txt','Public-Sans-LICENSE.txt','chivo-600.woff2','public-sans-400.woff2','public-sans-600.woff2','lens.svg','evidence-coverage.pdf','evidence-coverage.svg','held-out-tradeoffs.pdf','held-out-tradeoffs.svg']:
+        path=ROOT/'website/assets'/name
+        if path.is_file():
             dest=target/'original/assets'/path.name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,dest)
     for source,name in [('template.html','index.html'),('review.css','review.css'),('review.mjs','review.mjs'),('permission-model.mjs','permission-model.mjs')]:shutil.copyfile(ROOT/'ui-src'/source,target/name)
     evidence=target/'evidence';evidence.mkdir(exist_ok=True)
     for name in ['PROTOCOL.md','FINDINGS.md','registration.json','validation.json','first-summary.json','first-authored.json','first-natural.json']:shutil.copyfile(V2/name,evidence/name)
     data={'authored':json.loads((V2/'interventions.json').read_text()),'natural':json.loads((V2/'first-natural.json').read_text())}
     (target/'review-data.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
+    html=(target/'index.html').read_text()
+    html=html.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="evidence-sha256" content="'+sha(target/'review-data.json')+'">')
+    for name in ['review.css','review.mjs']:
+        integrity='sha384-'+base64.b64encode(hashlib.sha384((target/name).read_bytes()).digest()).decode()
+        html=html.replace('href="'+name+'"','href="'+name+'" integrity="'+integrity+'" crossorigin="anonymous"').replace('src="'+name+'"','src="'+name+'" integrity="'+integrity+'" crossorigin="anonymous"')
+    (target/'index.html').write_text(html)
     manifest={str(p.relative_to(target)):sha(p) for p in sorted(target.rglob('*')) if p.is_file() and p.name!='manifest.json'}
     (target/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(f'Built {len(manifest)+1} files; original seals intact')
