@@ -1,6 +1,7 @@
 """Check exact publication scope and source bindings without private payloads."""
 from pathlib import Path
 import base64,hashlib,json
+from build_upgrade import render_html
 ROOT=Path(__file__).resolve().parent
 SITE=ROOT/'site-v2'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -20,7 +21,7 @@ def main():
         if name.startswith('original/'):assert (SITE/name).read_bytes()==(ROOT/'website'/name.removeprefix('original/')).read_bytes(),name
         if name.startswith('evidence/'):assert (SITE/name).read_bytes()==(ROOT/'experiments/permission-evidence-v2'/name.removeprefix('evidence/')).read_bytes(),name
     for name in ['review.mjs','review.css','permission-model.mjs']:assert (SITE/name).read_bytes()==(ROOT/'ui-src'/name).read_bytes()
-    html=(SITE/'index.html').read_text();assert sha(SITE/'review-data.json') in html
+    html=(SITE/'index.html').read_text();assert html==render_html(SITE),'HTML differs from bound template/tools/styles';assert sha(SITE/'review-data.json') in html
     for name in ['review.mjs','review.css']:assert 'sha384-'+base64.b64encode(hashlib.sha384((SITE/name).read_bytes()).digest()).decode() in html
     data=json.loads((SITE/'review-data.json').read_text())
     assert data['authored']==json.loads((ROOT/'experiments/permission-evidence-v2/interventions.json').read_text())

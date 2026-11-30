@@ -4,6 +4,13 @@ import hashlib,json,shutil,base64
 ROOT=Path(__file__).resolve().parent
 V2=ROOT/'experiments/permission-evidence-v2'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def render_html(target):
+    html=(ROOT/'ui-src/template.html').read_text().replace('<!--PAGE-TOOLS-->',(ROOT/'ui-src/page-tools.html').read_text()).replace('/*PAGE-STYLES*/',(ROOT/'ui-src/review.css').read_text())
+    html=html.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="evidence-sha256" content="'+sha(target/'review-data.json')+'">')
+    for name in ['review.css','review.mjs']:
+        integrity='sha384-'+base64.b64encode(hashlib.sha384((target/name).read_bytes()).digest()).decode()
+        html=html.replace('href="'+name+'"','href="'+name+'" integrity="'+integrity+'" crossorigin="anonymous"').replace('src="'+name+'"','src="'+name+'" integrity="'+integrity+'" crossorigin="anonymous"')
+    return html
 def main():
     seals=json.loads((V2/'original-file-seals.json').read_text())
     for row in seals['files']:assert sha(ROOT/row['path'])==row['sha256'],row['path']
@@ -24,11 +31,7 @@ def main():
     for name in ['PROTOCOL.md','FINDINGS.md','registration.json','validation.json','first-summary.json','first-authored.json','first-natural.json']:shutil.copyfile(V2/name,evidence/name)
     data={'authored':json.loads((V2/'interventions.json').read_text()),'natural':json.loads((V2/'first-natural.json').read_text())}
     (target/'review-data.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
-    html=(target/'index.html').read_text().replace('<!--PAGE-TOOLS-->',(ROOT/'ui-src/page-tools.html').read_text()).replace('/*PAGE-STYLES*/',(ROOT/'ui-src/review.css').read_text())
-    html=html.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="evidence-sha256" content="'+sha(target/'review-data.json')+'">')
-    for name in ['review.css','review.mjs']:
-        integrity='sha384-'+base64.b64encode(hashlib.sha384((target/name).read_bytes()).digest()).decode()
-        html=html.replace('href="'+name+'"','href="'+name+'" integrity="'+integrity+'" crossorigin="anonymous"').replace('src="'+name+'"','src="'+name+'" integrity="'+integrity+'" crossorigin="anonymous"')
+    html=render_html(target)
     (target/'index.html').write_text(html)
     manifest={str(p.relative_to(target)):sha(p) for p in sorted(target.rglob('*')) if p.is_file() and p.name!='manifest.json'}
     (target/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

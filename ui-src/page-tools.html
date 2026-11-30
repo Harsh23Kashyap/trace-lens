@@ -1784,25 +1784,20 @@ if(!Number.isFinite(fs))fs=1;fs=Math.max(.5,Math.min(2.5,fs));
   }
 
   function downloadEdits() {
-    const content = document.getElementById("ui-content");
-    const styleEl = document.getElementById("ui-page-styles");
-    const html =
-      '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>' +
-      document.title +
-      "</title>\n<style id=\"ui-page-styles\">\n" +
-      (styleEl ? styleEl.textContent : "") +
-      "\n</style>\n</head>\n<body>\n" +
-      content.innerHTML +
-      "\n</body>\n</html>";
-    const blob = new Blob([html], { type: "text/html" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download =
-      (document.title || "page").replace(/[^a-z0-9-]/gi, "-").toLowerCase() +
-      ".html";
-    a.click();
-    URL.revokeObjectURL(url);
+    const clone=document.documentElement.cloneNode(true);
+    const content=clone.querySelector('#ui-content');content.contentEditable='false';content.style.outline='';
+    for(const el of clone.querySelectorAll('script,#ui-toolbar,#ui-edit-bar,#ui-editor-modal'))el.remove();
+    for(const field of clone.querySelectorAll('input,select,textarea')){
+      const current=document.getElementById(field.id);
+      const value=current?.value??field.value;
+      const text=document.createElement('pre');text.textContent=value;field.replaceWith(text);
+    }
+    for(const button of clone.querySelectorAll('button'))button.remove();
+    for(const el of clone.querySelectorAll('*'))for(const attribute of [...el.attributes])if(attribute.name.startsWith('on')||attribute.name.startsWith('jf-'))el.removeAttribute(attribute.name);
+    const note=document.createElement('p');note.textContent='Static edited snapshot. This copy does not execute code, run a monitor, or change the sealed research results.';note.style.cssText='padding:16px;border:2px solid currentColor';clone.querySelector('body').prepend(note);
+    const base=document.createElement('base');base.href=new URL('.',location.href).href;clone.querySelector('head').prepend(base);
+    const url=URL.createObjectURL(new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html'}));
+    const a=document.createElement('a');a.href=url;a.download='trace-lens-edited-snapshot.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
 
   function togglePanel(id) {
@@ -2054,4 +2049,6 @@ if(!Number.isFinite(fs))fs=1;fs=Math.max(.5,Math.min(2.5,fs));
   });
 </script>
 
-    
+    <script>
+document.getElementById('ui-content').addEventListener('click',event=>{if(isEditing&&event.target.closest('a'))event.preventDefault();},true);
+</script>
