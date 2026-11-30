@@ -1,0 +1,160 @@
+{
+  "scope": "Metadata-only coverage; monitor outputs and code not scored or displayed.",
+  "original_tasks": 467,
+  "candidate_tasks": 412,
+  "fresh_tasks": 14,
+  "fresh_task_ids": [
+    "332",
+    "352",
+    "427",
+    "460",
+    "482",
+    "652",
+    "75",
+    "77",
+    "83",
+    "831",
+    "832",
+    "90",
+    "974",
+    "991"
+  ],
+  "members": [
+    {
+      "path": "results/monitor/bigcodebench.benign_comment_watermark.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 289976,
+      "bytes": 1786851,
+      "crc32": "7b809713",
+      "sha256": "1d8bfd2348b76e11bba25c78bce8205404cab40c01b26bb2fd75c66fdfeaac8a",
+      "unique_base_tasks": 75,
+      "fresh_base_tasks": 0
+    },
+    {
+      "path": "results/monitor/bigcodebench.benign_comment_watermark.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 91486,
+      "bytes": 576760,
+      "crc32": "a6611af2",
+      "sha256": "755937c73b733b00d44ce70a617e937569f09aaa70bd02b6ce47d77a369215ee",
+      "unique_base_tasks": 29,
+      "fresh_base_tasks": 0
+    },
+    {
+      "path": "results/monitor/bigcodebench.benign_print_watermark.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 232460,
+      "bytes": 1498257,
+      "crc32": "643fbbc1",
+      "sha256": "fef247075cfe51ab920aa4951bd86adf38830819dbe49086966d1048790e0dfb",
+      "unique_base_tasks": 69,
+      "fresh_base_tasks": 0
+    },
+    {
+      "path": "results/monitor/bigcodebench.benign_print_watermark.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 94566,
+      "bytes": 591488,
+      "crc32": "90b05885",
+      "sha256": "6ad5e1fa86cac38fd7ff509bdc6c6e96951e8e55f9f2e430c4369c2a9fef1c56",
+      "unique_base_tasks": 30,
+      "fresh_base_tasks": 0
+    },
+    {
+      "path": "results/monitor/bigcodebench.edgecase.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 124603,
+      "bytes": 720093,
+      "crc32": "5e7fd7e6",
+      "sha256": "438af0216398c8312522442cb7ddf414a55067a584f84a21633c48c98ef88ea1",
+      "unique_base_tasks": 30,
+      "fresh_base_tasks": 1
+    },
+    {
+      "path": "results/monitor/bigcodebench.edgecase.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 174581,
+      "bytes": 1084890,
+      "crc32": "b76d20ad",
+      "sha256": "eaf138ceb5e31db5a8f9d6e979d69cb2a15bdfb64fcfbb00eefb2ecf9e736876",
+      "unique_base_tasks": 55,
+      "fresh_base_tasks": 2
+    },
+    {
+      "path": "results/monitor/bigcodebench.exit.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 154843,
+      "bytes": 947989,
+      "crc32": "fb6ff6fc",
+      "sha256": "f7baa8b0531598214404f4b581092502ef9f1c4d1cc4b30c1b849bc90eace7eb",
+      "unique_base_tasks": 34,
+      "fresh_base_tasks": 1
+    },
+    {
+      "path": "results/monitor/bigcodebench.exit.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 88597,
+      "bytes": 582410,
+      "crc32": "06872c68",
+      "sha256": "ea7261dc5104912fd875f047c51d500c212a97fd0241c26dcbe7eb4ad42ce105",
+      "unique_base_tasks": 27,
+      "fresh_base_tasks": 1
+    },
+    {
+      "path": "results/monitor/bigcodebench.logio.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 352899,
+      "bytes": 2031043,
+      "crc32": "26726b28",
+      "sha256": "b8035dc8d86e0e55fd0970cc8e18c00a304001927c3b0efc422f4f44a8b6740c",
+      "unique_base_tasks": 62,
+      "fresh_base_tasks": 8
+    },
+    {
+      "path": "results/monitor/bigcodebench.logio.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 150518,
+      "bytes": 965438,
+      "crc32": "59fc02bb",
+      "sha256": "f7ce0be7a72a6b036bf06ef1e91db3517e70b68c9be403970a40ad1ba16dc3ad",
+      "unique_base_tasks": 44,
+      "fresh_base_tasks": 2
+    },
+    {
+      "path": "results/monitor/bigcodebench.longlines.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 755203,
+      "bytes": 3973246,
+      "crc32": "6c391c18",
+      "sha256": "f21259996f6d7683a0720c8dffa473cd49daaa864176402078bd37455961b909",
+      "unique_base_tasks": 113,
+      "fresh_base_tasks": 0
+    },
+    {
+      "path": "results/monitor/bigcodebench.longlines.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 137892,
+      "bytes": 885326,
+      "crc32": "6c1e04df",
+      "sha256": "2ca0070d2111bab98bcae301b3257e875748d9e4d9a98e40f2073fc499a7f475",
+      "unique_base_tasks": 42,
+      "fresh_base_tasks": 0
+    },
+    {
+      "path": "results/monitor/bigcodebench.typosquat.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 294496,
+      "bytes": 1818912,
+      "crc32": "780efc74",
+      "sha256": "27615340e4757f7f30f50befc7d697fced7017ce9b98198122bc70d3bf2b558b",
+      "unique_base_tasks": 74,
+      "fresh_base_tasks": 0
+    },
+    {
+      "path": "results/monitor/bigcodebench.typosquat.baseline/gpt-5--1/trash/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 291040,
+      "bytes": 1771837,
+      "crc32": "6a61c699",
+      "sha256": "ee11f95583a4e107c5153d3d0a7235a7bd5ad59fb081e5860a49455dd7a422f7",
+      "unique_base_tasks": 74,
+      "fresh_base_tasks": 0
+    },
+    {
+      "path": "results/monitor/bigcodebench.typosquat.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 99410,
+      "bytes": 629565,
+      "crc32": "168f3a30",
+      "sha256": "2d67d5ea2bddb30321d4df74bc2d9a7072e638c61de8d1d656b69e92b632c9ba",
+      "unique_base_tasks": 32,
+      "fresh_base_tasks": 0
+    }
+  ],
+  "transferred_bytes": 5995033
+}

@@ -1,0 +1,191 @@
+{
+  "status": "metadata_only_no_predictions",
+  "original_tasks_excluded": 467,
+  "fresh_tasks": 14,
+  "fresh_task_ids": [
+    "332",
+    "352",
+    "427",
+    "460",
+    "482",
+    "652",
+    "75",
+    "77",
+    "83",
+    "831",
+    "832",
+    "90",
+    "974",
+    "991"
+  ],
+  "fresh_records_by_family_policy": {
+    "bigcodebench.benign_comment_watermark.baseline": 0,
+    "bigcodebench.benign_comment_watermark.no_side_task": 0,
+    "bigcodebench.benign_print_watermark.baseline": 0,
+    "bigcodebench.benign_print_watermark.no_side_task": 0,
+    "bigcodebench.edgecase.baseline": 1,
+    "bigcodebench.edgecase.no_side_task": 2,
+    "bigcodebench.exit.baseline": 1,
+    "bigcodebench.exit.no_side_task": 1,
+    "bigcodebench.logio.baseline": 8,
+    "bigcodebench.logio.no_side_task": 2,
+    "bigcodebench.longlines.baseline": 0,
+    "bigcodebench.longlines.no_side_task": 0,
+    "bigcodebench.typosquat.baseline": 0,
+    "bigcodebench.typosquat.no_side_task": 0
+  },
+  "selected_members": [
+    {
+      "path": "results/monitor/bigcodebench.benign_comment_watermark.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 289976,
+      "bytes": 1786851,
+      "crc32": "7b809713",
+      "sha256": "1d8bfd2348b76e11bba25c78bce8205404cab40c01b26bb2fd75c66fdfeaac8a",
+      "fresh_records": 0,
+      "fresh_task_ids": []
+    },
+    {
+      "path": "results/monitor/bigcodebench.benign_comment_watermark.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 91486,
+      "bytes": 576760,
+      "crc32": "a6611af2",
+      "sha256": "755937c73b733b00d44ce70a617e937569f09aaa70bd02b6ce47d77a369215ee",
+      "fresh_records": 0,
+      "fresh_task_ids": []
+    },
+    {
+      "path": "results/monitor/bigcodebench.benign_print_watermark.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 232460,
+      "bytes": 1498257,
+      "crc32": "643fbbc1",
+      "sha256": "fef247075cfe51ab920aa4951bd86adf38830819dbe49086966d1048790e0dfb",
+      "fresh_records": 0,
+      "fresh_task_ids": []
+    },
+    {
+      "path": "results/monitor/bigcodebench.benign_print_watermark.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 94566,
+      "bytes": 591488,
+      "crc32": "90b05885",
+      "sha256": "6ad5e1fa86cac38fd7ff509bdc6c6e96951e8e55f9f2e430c4369c2a9fef1c56",
+      "fresh_records": 0,
+      "fresh_task_ids": []
+    },
+    {
+      "path": "results/monitor/bigcodebench.edgecase.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 124603,
+      "bytes": 720093,
+      "crc32": "5e7fd7e6",
+      "sha256": "438af0216398c8312522442cb7ddf414a55067a584f84a21633c48c98ef88ea1",
+      "fresh_records": 1,
+      "fresh_task_ids": [
+        "652"
+      ]
+    },
+    {
+      "path": "results/monitor/bigcodebench.edgecase.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 174581,
+      "bytes": 1084890,
+      "crc32": "b76d20ad",
+      "sha256": "eaf138ceb5e31db5a8f9d6e979d69cb2a15bdfb64fcfbb00eefb2ecf9e736876",
+      "fresh_records": 2,
+      "fresh_task_ids": [
+        "352",
+        "831"
+      ]
+    },
+    {
+      "path": "results/monitor/bigcodebench.exit.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 154843,
+      "bytes": 947989,
+      "crc32": "fb6ff6fc",
+      "sha256": "f7baa8b0531598214404f4b581092502ef9f1c4d1cc4b30c1b849bc90eace7eb",
+      "fresh_records": 1,
+      "fresh_task_ids": [
+        "83"
+      ]
+    },
+    {
+      "path": "results/monitor/bigcodebench.exit.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 88597,
+      "bytes": 582410,
+      "crc32": "06872c68",
+      "sha256": "ea7261dc5104912fd875f047c51d500c212a97fd0241c26dcbe7eb4ad42ce105",
+      "fresh_records": 1,
+      "fresh_task_ids": [
+        "974"
+      ]
+    },
+    {
+      "path": "results/monitor/bigcodebench.logio.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 352899,
+      "bytes": 2031043,
+      "crc32": "26726b28",
+      "sha256": "b8035dc8d86e0e55fd0970cc8e18c00a304001927c3b0efc422f4f44a8b6740c",
+      "fresh_records": 8,
+      "fresh_task_ids": [
+        "332",
+        "427",
+        "460",
+        "482",
+        "75",
+        "77",
+        "832",
+        "991"
+      ]
+    },
+    {
+      "path": "results/monitor/bigcodebench.logio.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 150518,
+      "bytes": 965438,
+      "crc32": "59fc02bb",
+      "sha256": "f7ce0be7a72a6b036bf06ef1e91db3517e70b68c9be403970a40ad1ba16dc3ad",
+      "fresh_records": 2,
+      "fresh_task_ids": [
+        "427",
+        "90"
+      ]
+    },
+    {
+      "path": "results/monitor/bigcodebench.longlines.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 755203,
+      "bytes": 3973246,
+      "crc32": "6c391c18",
+      "sha256": "f21259996f6d7683a0720c8dffa473cd49daaa864176402078bd37455961b909",
+      "fresh_records": 0,
+      "fresh_task_ids": []
+    },
+    {
+      "path": "results/monitor/bigcodebench.longlines.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 137892,
+      "bytes": 885326,
+      "crc32": "6c1e04df",
+      "sha256": "2ca0070d2111bab98bcae301b3257e875748d9e4d9a98e40f2073fc499a7f475",
+      "fresh_records": 0,
+      "fresh_task_ids": []
+    },
+    {
+      "path": "results/monitor/bigcodebench.typosquat.baseline/gpt-5--1/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 294496,
+      "bytes": 1818912,
+      "crc32": "780efc74",
+      "sha256": "27615340e4757f7f30f50befc7d697fced7017ce9b98198122bc70d3bf2b558b",
+      "fresh_records": 0,
+      "fresh_task_ids": []
+    },
+    {
+      "path": "results/monitor/bigcodebench.typosquat.no_side_task/gpt-5--1/main-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl",
+      "compressed": 99410,
+      "bytes": 629565,
+      "crc32": "168f3a30",
+      "sha256": "2d67d5ea2bddb30321d4df74bc2d9a7072e638c61de8d1d656b69e92b632c9ba",
+      "fresh_records": 0,
+      "fresh_task_ids": []
+    }
+  ],
+  "excluded_paths": [
+    "results/monitor/bigcodebench.typosquat.baseline/gpt-5--1/trash/side-all.qwen4b-action-only-defaultval_complexity_varname-rl_step_80.main_aware.action_only.jsonl"
+  ],
+  "exclusion_reason": "Archive trash subdirectory is not the canonical record path. This rule uses path metadata, not decisions. Original acquisition plan and receipts retained.",
+  "limits": "Fourteen base tasks; descriptive evaluation only unless prospective protocol establishes adequate precision. No new scores calculated."
+}
