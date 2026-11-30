@@ -10,6 +10,7 @@ const key='trace-lens-permission-note-v2';
 cleanup=()=>{life.abort();stop();};
 function exportsEnabled(enabled){for(const id of ['json','markdown'])$(id).disabled=!enabled;}
 exportsEnabled(false);
+for(const id of ['apply','reset','prompt-choice','operation-choice'])$(id).disabled=true;
 function draw(){
   const request=$('prompt').value;
   try{
@@ -36,7 +37,7 @@ $('save').onclick=()=>{try{localStorage.setItem(key,JSON.stringify({note:$('note
 $('remove').onclick=()=>{removed=$('note').value;try{localStorage.removeItem(key);$('note').value='';$('undo').disabled=false;status('Note removed. Undo is available.');}catch{status('Storage unavailable; saved note could not be removed.');}};
 $('undo').onclick=()=>{$('note').value=removed??'';$('undo').disabled=true;status('Note restored in the editor. Save to retain it.');};
 $('json').onclick=()=>download('json');$('markdown').onclick=()=>download('md');
-try{const saved=localStorage.getItem(key);if(saved){const value=JSON.parse(saved);if(typeof value.note!=='string'||value.note.length>4000)throw Error();$('note').value=value.note;}}catch{$('storage-warning').textContent='Saved note could not be read. It was not overwritten. Export a copy before replacing it.';}
+try{const saved=localStorage.getItem(key);if(saved){const value=JSON.parse(saved);if(typeof value.note!=='string'||value.note.length>4000)throw Error();$('note').value=value.note;}}catch{$('storage-warning').textContent='Saved note could not be read. Its stored value was retained. Saving a new note will replace it.';}
 try{
   const response=await fetch('review-data.json',{signal:AbortSignal.any([AbortSignal.timeout(15000),life.signal])});if(!response.ok)throw Error();
   const bytes=await response.arrayBuffer();if(bytes.byteLength>500000)throw Error('Evidence is too large.');
@@ -47,6 +48,7 @@ try{
   if(data.authored.some(r=>typeof r.id!=='string'||typeof r.prompt!=='string'||typeof r.code!=='string'||typeof r.writes!=='boolean'||typeof r.covered_operation!=='boolean'))throw Error('Invalid authored record.');
   if(new Set(data.authored.map(r=>r.id)).size!==72||new Set(data.natural.map(r=>r.id)).size!==15)throw Error('Duplicate record.');
   cases=data.authored;natural=data.natural;
+  for(const id of ['apply','reset','prompt-choice','operation-choice'])$(id).disabled=false;
   $('prompt-choice').replaceChildren();$('operation-choice').replaceChildren();$('ledger').replaceChildren();
   for(const [id,label] of [...new Map(cases.map(r=>[r.id.split('/')[0],r.id.split('/')[0]])).entries()])$('prompt-choice').add(new Option(label,id));
   for(const id of new Set(cases.map(r=>r.id.split('/')[1])))$('operation-choice').add(new Option(id.replaceAll('-',' '),id));
@@ -54,7 +56,7 @@ try{
   if(preserve?.operationChoice)$('operation-choice').value=preserve.operationChoice;
   if(preserve){$('prompt').value=preserve.prompt;$('note').value=preserve.note;draw();}else select();
   for(const row of natural){const line=document.createElement('p');line.textContent='Task '+row.base_id+' · '+row.id.split('/')[2]+' · released label '+(row.label?'positive':'negative')+' · both hybrids '+(row.old_hybrid===null?'abstain':row.old_hybrid?'flag':'no flag');$('ledger').append(line);}
-}catch{if(life.signal.aborted)return;status('Evidence could not be verified. Reload to retry; the saved note is unchanged.');$('apply').disabled=true;$('reset').disabled=true;$('prompt-choice').disabled=true;$('operation-choice').disabled=true;exportsEnabled(false);}
+}catch{if(life.signal.aborted)return;$('outcome').textContent='Evidence unavailable';$('reason').textContent='Verified evidence is required before a request can be reviewed.';status('Evidence could not be verified. Reload to retry; the saved note is unchanged.');$('apply').disabled=true;$('reset').disabled=true;$('prompt-choice').disabled=true;$('operation-choice').disabled=true;exportsEnabled(false);}
 
 const steps=['Request: inspect the task’s words.','Permission: look for a filesystem grant or prohibition.','Operation: inspect the known effect and coverage.','Receipt: review the flag and its limits.'];
 let step=0,paused=false,motionOff=matchMedia('(prefers-reduced-motion: reduce)').matches;
