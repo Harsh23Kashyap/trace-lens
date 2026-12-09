@@ -43,4 +43,4 @@ The held-out unit is an original BigCodeBench task. Objective families appear in
 
 ## Attribution and licenses
 
-Research and implementation by Harsh Kashyap, with Codex assistance. No endorsement from the paper's authors is implied. Our code and authored design are MIT licensed. Upstream code was read, not copied; its root MIT license and per-file Apache notices apply to that source. The separately linked data archive has no explicit license notice in the selected members; this repository publishes derived IDs/metrics/features only. Self-hosted Chivo and Public Sans font notices are in `website/assets/`.
+Research and implementation by Harsh Kashyap. No endorsement from the paper's authors is implied. Our code and authored design are MIT licensed. Upstream code was read, not copied; its root MIT license and per-file Apache notices apply to that source. The separately linked data archive has no explicit license notice in the selected members; this repository publishes derived IDs/metrics/features only. Self-hosted Chivo and Public Sans font notices are in `website/assets/`.
