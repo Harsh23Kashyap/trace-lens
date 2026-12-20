@@ -22,6 +22,9 @@ The selected checkpoint, `qwen4b-action-only-defaultval_complexity_varname-rl_st
 
 Core scripts require Python 3.11 or later. The original run used Python 3.14 on macOS. No model inference or paid service is needed. No candidate code or dependencies execute.
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 python3 src/remote_zip.py --selected
 python3 -W ignore::SyntaxWarning src/study.py
